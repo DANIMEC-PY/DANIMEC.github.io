@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DANIMEC | Expertos en mecánica pesada</title>
+
+  <style>
+    :root {
+      --primary: #f4b000; /* Amarillo tipo Caterpillar */
+      --primary-dark: #d49200;
+      --bg: #050505;
+      --bg-alt: #101010;
+      --bg-card: #121212;
+      --text-main: #f7f7f7;
+      --text-muted: #b0b0b0;
+      --accent: #00c46a;
+      --danger: #ff4b4b;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.7);
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #2b2820, #050505 55%);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HEADER / NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.65), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: #f4b000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(244, 176, 0, 0.6);
+    }
+
+    .nav-logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-text-main {
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .nav-text-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), #ffffff);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #111;
+      box-shadow: 0 10px 30px rgba(244, 176, 0, 0.6);
+      white-space: nowrap;
+    }
+
+    .nav-cta span {
+      font-size: 1rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 2.5rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.3rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 176, 0, 0.7);
+      background: rgba(0, 0, 0, 0.6);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+    }
+
+    .hero-kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 196, 106, 0.8);
+    }
+
+    .hero-title {
+      margin-top: 1.1rem;
+      font-size: clamp(2.3rem, 3vw + 1.4rem, 3.3rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      margin-top: 0.9rem;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    .hero-subtitle strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .hero-buttons {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.8rem 1.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s ease-out;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #111;
+      box-shadow: 0 16px 40px rgba(244, 176, 0, 0.65);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 45px rgba(244, 176, 0, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-badges {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.6);
+      color: var(--text-muted);
+    }
+
+    .hero-stats {
+      margin-top: 1.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stat strong {
+      font-size: 1.2rem;
+      display: block;
+    }
+
+    .hero-stat span {
+      color: var(--text-muted);
+    }
+
+    .hero-panel {
+      border-radius: var(--radius-xl);
+      padding: 1.3rem;
+      background: radial-gradient(circle at top, rgba(244, 176, 0, 0.25), rgba(10, 10, 10, 0.98));
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-panel-header img {
+      max-height: 40px;
+      object-fit: contain;
+    }
+
+    .status-pill {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0, 196, 106, 0.12);
+      color: var(--accent);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(0, 196, 106, 0.9);
+    }
+
+    .hero-panel-main {
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 0.7rem;
+      background: #000;
+    }
+
+    .hero-panel-main img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .hero-panel-footer {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .hero-panel-footer strong {
+      color: var(--primary);
+    }
+
+    /* SECCIONES GENERALES */
+    section {
+      padding: 2.6rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    /* ACCESOS RÁPIDOS (tipo tarjetas) */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-card {
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(244, 176, 0, 0.25), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+      pointer-events: none;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(244, 176, 0, 0.8);
+    }
+
+    .quick-card:hover::before {
+      opacity: 1;
+    }
+
+    .quick-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .quick-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .quick-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .quick-link {
+      margin-top: 0.3rem;
+      font-size: 0.78rem;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* SERVICIOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(244, 176, 0, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(244, 176, 0, 0.8);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(244, 176, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .service-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .service-description {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+      font-size: 0.72rem;
+    }
+
+    .service-tag {
+      padding: 0.16rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    /* CORAZAS */
+    .coraza-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+
+    .coraza-main {
+      background: linear-gradient(145deg, #20160a, #050505);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-soft);
+      padding: 1rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .coraza-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #ffd18a;
+    }
+
+    .coraza-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .coraza-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .coraza-list {
+      margin-top: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .coraza-list li {
+      margin-left: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .coraza-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .coraza-gallery img {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      object-fit: cover;
+      height: 150px;
+    }
+
+    .coraza-warning {
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--danger);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .coraza-warning span {
+      font-size: 1rem;
+      margin-top: -1px;
+    }
+
+    /* AGENDA TU MANTENIMIENTO */
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 1.6rem;
+    }
+
+    .agenda-image-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      background: #000;
+    }
+
+    .agenda-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .agenda-form {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-soft);
+      padding: 1.3rem 1.2rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+      flex: 1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.55rem 0.6rem;
+      background: #050505;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(244, 176, 0, 0.5);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-helper {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* TRABAJOS REALIZADOS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-size: 0.86rem;
+    }
+
+    .project-image {
+      height: 160px;
+      background: #000;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-body {
+      padding: 0.75rem 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .project-title {
+      font-weight: 600;
+    }
+
+    .project-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    /* CONTACTO */
+    .contact-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 1.2rem 1.1rem;
+      border: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.4rem;
+    }
+
+    .contact-block {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      min-width: 80px;
+    }
+
+    .contact-value {
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .chip {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    /* WHATSAPP FLOTANTE */
+    .whatsapp-float {
+      position: fixed;
+      right: 1.3rem;
+      bottom: 1.3rem;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      z-index: 60;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.2rem 0 2rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .coraza-grid,
+      .agenda-grid,
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-panel {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: #000;
+        padding: 0.7rem 1.5rem 0.9rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .hero {
+        padding-top: 1.8rem;
+      }
+
+      .hero-title {
+        font-size: 2.1rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .form-row {
+        flex-direction: column;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .whatsapp-float {
+        width: 46px;
+        height: 46px;
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a
+    href="https://wa.me/595981540655?text=Hola%20vengo%20de%20la%20web%20de%20DANIMEC%20y%20quisiera%20más%20información."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener"
+    aria-label="Escribir a DANIMEC por WhatsApp"
+  >
+    💬
+  </a>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="nav-left">
+        <a href="#inicio" class="nav-logo-icon" aria-label="Inicio DANIMEC">
+          <!-- Logo cuadrado -->
+          <img src="img/logo-danimec-icon.png.png" alt="Logo DANIMEC" />
+        </a>
+        <div>
+          <div class="nav-text-main">DANIMEC</div>
+          <div class="nav-text-sub">Expertos en mecánica pesada</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#accesos">Accesos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#corazas">Corazas</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#agenda">Mantenimiento</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button
+        class="nav-cta"
+        onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})"
+      >
+        <span>●</span> Agenda tu mantenimiento
+      </button>
+
+      <div
+        class="nav-toggle"
+        onclick="document.getElementById('navLinks').classList.toggle('open')"
+        aria-label="Abrir menú"
+      >
+        ☰
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <div class="hero-kicker-dot"></div>
+            Taller técnico especializado en maquinaria pesada
+          </div>
+
+          <h1 class="hero-title">
+            Ingeniería aplicada a tu
+            <span>tractor, retro y camión</span>.
+          </h1>
+
+          <p class="hero-subtitle">
+            En <strong>DANIMEC</strong> nos enfocamos en mecánica pesada, hidráulica,
+            electrónica y placas protectoras para que tu maquinaria trabaje más horas, con
+            menos paradas y fallas inesperadas.
+          </p>
+
+          <div class="hero-buttons">
+            <button
+              class="btn btn-primary"
+              onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})"
+            >
+              Agenda tu mantenimiento ahora →
+            </button>
+            <button
+              class="btn btn-ghost"
+              onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})"
+            >
+              Ver servicios técnicos
+            </button>
+          </div>
+
+          <div class="hero-badges">
+            <div class="badge">Diagnóstico técnico profesional</div>
+            <div class="badge">Corazas y protección inferior</div>
+            <div class="badge">Mantenimiento preventivo por horas de trabajo</div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>+100</strong>
+              <span>Intervenciones en maquinaria agrícola, vial y camiones.</span>
+            </div>
+            <div class="hero-stat">
+              <strong>&lt; 24 h</strong>
+              <span>Tiempo típico de respuesta para coordinar diagnóstico.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Panel DANIMEC">
+          <div class="hero-panel-header">
+            <!-- Logo horizontal dentro del panel -->
+            <img
+              src="img/nnn.png"
+              alt="DANIMEC - Expertos en mecánica pesada"
+            />
+            <div class="status-pill">
+              <span class="status-dot"></span> Máquina lista para trabajar
+            </div>
+          </div>
+
+          <div class="hero-panel-main">
+            <!-- AGENDA TU MANTENIMIENTO -->
+            <img
+              src="img/catt.jpg.webp"
+              alt="Agenda tu mantenimiento - DANIMEC"
+            />
+          </div>
+
+          <div class="hero-panel-footer">
+            <div>
+              Próximo servicio recomendado:
+              <strong>cada 250 horas</strong>
+              <div>Lubricantes, filtros, revisión hidráulica y chequeo de coraza.</div>
+            </div>
+            <div style="text-align: right;">
+              WhatsApp directo:
+              <div><strong>+595 981 540 655</strong></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACCESOS RÁPIDOS -->
+    <section id="accesos">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Accesos rápidos</div>
+          <h2 class="section-title">Elegí qué querés ver en DANIMEC.</h2>
+          <p class="section-subtitle">
+            Pensado para que cualquier persona —productores, municipios, empresas o
+            contratistas— encuentre rápido la información clave.
+          </p>
+        </div>
+
+        <div class="quick-grid">
+          <div
+            class="quick-card"
+            onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})"
+          >
+            <div class="quick-icon">🛠</div>
+            <div class="quick-title">Servicios técnicos</div>
+            <div class="quick-text">
+              Mecánica pesada, hidráulica, electricidad y más en un solo taller.
+            </div>
+            <div class="quick-link">Ver detalle de servicios →</div>
+          </div>
+
+          <div
+            class="quick-card"
+            onclick="document.getElementById('corazas').scrollIntoView({behavior:'smooth'})"
+          >
+            <div class="quick-icon">🛡</div>
+            <div class="quick-title">Corazas y protección inferior</div>
+            <div class="quick-text">
+              Placas protectoras diseñadas para tu máquina y tu tipo de trabajo.
+            </div>
+            <div class="quick-link">Ver ejemplos instalados →</div>
+          </div>
+
+          <div
+            class="quick-card"
+            onclick="document.getElementById('trabajos').scrollIntoView({behavior:'smooth'})"
+          >
+            <div class="quick-icon">📸</div>
+            <div class="quick-title">Trabajos realizados</div>
+            <div class="quick-text">
+              Casos reales de reparación, mantenimiento y mejoras en maquinaria.
+            </div>
+            <div class="quick-link">Ver galería técnica →</div>
+          </div>
+
+          <div
+            class="quick-card"
+            onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})"
+          >
+            <div class="quick-icon">📅</div>
+            <div class="quick-title">Agenda tu mantenimiento</div>
+            <div class="quick-text">
+              Cargás los datos de tu máquina y te abrimos WhatsApp con todo listo.
+            </div>
+            <div class="quick-link">Completar formulario →</div>
+          </div>
+
+          <a
+            class="quick-card"
+            href="https://wa.me/595981540655?text=Hola%20vengo%20de%20la%20web%20de%20DANIMEC."
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="quick-icon">💬</div>
+            <div class="quick-title">WhatsApp directo</div>
+            <div class="quick-text">
+              Contacto rápido para coordinar diagnóstico, presupuesto o visita.
+            </div>
+            <div class="quick-link">Abrir chat →</div>
+          </a>
+
+          <a
+            class="quick-card"
+            href="https://instagram.com/danimec_py"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="quick-icon">📲</div>
+            <div class="quick-title">Instagram @danimec_py</div>
+            <div class="quick-text">
+              Más fotos, historias y trabajos que vamos realizando día a día.
+            </div>
+            <div class="quick-link">Ir al perfil →</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Servicios DANIMEC</div>
+          <h2 class="section-title">Un equipo técnico para toda tu maquinaria.</h2>
+          <p class="section-subtitle">
+            Nos enfocamos en diagnosticar bien, explicar claro y ejecutar el trabajo con
+            criterio de ingeniería y experiencia en maquinaria pesada.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3 class="service-title">Mecánica pesada integral</h3>
+            <p class="service-description">
+              Reparación de motor, transmisión, frenos, tren delantero y componentes
+              estructurales en tractores, retros y camiones.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Motores & cajas</span>
+              <span class="service-tag">Frenos de servicio</span>
+              <span class="service-tag">Revisión completa</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">💧</div>
+            <h3 class="service-title">Sistemas hidráulicos</h3>
+            <p class="service-description">
+              Desarme, recambio de sellos, rectificados y armado de cilindros, bombas y
+              distribuidores. Pruebas para asegurar presión y caudal correctos.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Cilindros</span>
+              <span class="service-tag">Mangueras & fugas</span>
+              <span class="service-tag">Pruebas en carga</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3 class="service-title">Electricidad y electrónica</h3>
+            <p class="service-description">
+              Diagnóstico de arranque, carga, sensores y tablero. Corrección de falsos
+              contactos y cableados dañados.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Arranque & alternador</span>
+              <span class="service-tag">Sensores y alarmas</span>
+              <span class="service-tag">Mazos de cables</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🛡</div>
+            <h3 class="service-title">Placas protectoras (corazas)</h3>
+            <p class="service-description">
+              Diseño, fabricación e instalación de placas inferiores tipo “skid plate”
+              para proteger cárter, caja, sensores, mangueras y solenoides.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Protección inferior</span>
+              <span class="service-tag">Trabajo en monte</span>
+              <span class="service-tag">Diseño a medida</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📈</div>
+            <h3 class="service-title">Mantenimiento preventivo</h3>
+            <p class="service-description">
+              Planes de servicio por horas de trabajo: lubricantes, filtros, ajustes,
+              revisión hidráulica y checklist técnico de cada máquina.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Por horas de uso</span>
+              <span class="service-tag">Flotas y contratistas</span>
+              <span class="service-tag">Historial de servicios</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📝</div>
+            <h3 class="service-title">Informes técnicos</h3>
+            <p class="service-description">
+              Reportes claros para empresas, municipios o productores: fotos, descripción
+              de la falla, trabajos realizados y recomendaciones.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Antes / después</span>
+              <span class="service-tag">Decisiones de inversión</span>
+              <span class="service-tag">Soporte a gerencia</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORAZAS -->
+    <section id="corazas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Protección inferior</div>
+          <h2 class="section-title">Corazas DANIMEC: blindaje para la “panza” de tu máquina.</h2>
+          <p class="section-subtitle">
+            La ausencia de placa protectora expone la maquinaria a impactos de palos,
+            piedras y tocones que terminan en rupturas de cárter, mangueras, sensores y
+            componentes hidráulicos.
+          </p>
+        </div>
+
+        <div class="coraza-grid">
+          <div class="coraza-main">
+            <div class="coraza-badge">Especialidad DANIMEC</div>
+            <div class="coraza-title">Placas diseñadas para tu modelo y tu trabajo.</div>
+            <p class="coraza-text">
+              Analizamos cómo trabaja tu máquina (monte, chacra, terraplén, cantera) y
+              diseñamos una coraza que proteja lo importante sin estorbar la operación ni
+              el mantenimiento.
+            </p>
+
+            <ul class="coraza-list">
+              <li>Protección del cárter del motor y filtros.</li>
+              <li>Resguardo de sensores, solenoides y chicotes.</li>
+              <li>Cuidado de mangueras hidráulicas y líneas de retorno.</li>
+              <li>Refuerzo de puntos estructurales expuestos.</li>
+            </ul>
+
+            <div class="coraza-warning">
+              <span>⚠</span>
+              <div>
+                Un solo impacto fuerte sin coraza puede costar mucho más que instalar una
+                placa protectora completa. La idea es que el golpe lo reciba el acero, no
+                el componente.
+              </div>
+            </div>
+
+            <div style="margin-top: 0.7rem;">
+              <a
+                href="#agenda"
+                class="btn btn-primary"
+                style="padding-inline: 1rem; font-size: 0.85rem;"
+              >
+                Quiero cotizar una coraza →
+              </a>
+            </div>
+          </div>
+
+          <div class="coraza-gallery">
+            <img src="img/coraza-1.jpg.jpg" alt="Placa protectora vista inferior" />
+            <img src="img/coraza-2.jpg.jpg" alt="Coraza cubriendo componentes delicados" />
+            <img
+              src="img/falla-sin-placa.jpg.png"
+              alt="Afiche Protege tu tractor - DANIMEC"
+              style="height: 180px;"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDA TU MANTENIMIENTO -->
+    <section id="agenda">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Agenda tu mantenimiento</div>
+          <h2 class="section-title">Cargás los datos, nosotros nos encargamos del resto.</h2>
+          <p class="section-subtitle">
+            Este formulario arma automáticamente un mensaje con la información de tu
+            máquina y lo envía a nuestro WhatsApp. Así podemos responder ya con una idea
+            clara de lo que necesitás.
+          </p>
+        </div>
+
+        <div class="agenda-grid">
+          <div class="agenda-image-card">
+            <img
+              src="img/agenda-mantenimient.png.png"
+              alt="Ejemplo de daño por falta de placa protectora"
+            />
+          </div>
+
+          <form class="agenda-form" id="form-mantenimiento">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre y apellido</label>
+                <input id="nombre" type="text" placeholder="Ej: Juan Pérez" required />
+              </div>
+              <div class="form-group">
+                <label for="empresa">Empresa / Municipio / Finca</label>
+                <input
+                  id="empresa"
+                  type="text"
+                  placeholder="Opcional, podés dejar vacío"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="equipo">Tipo de equipo</label>
+                <select id="equipo" required>
+                  <option value="">Seleccioná una opción</option>
+                  <option>Tractor agrícola</option>
+                  <option>Retroexcavadora</option>
+                  <option>Camión</option>
+                  <option>Maquinaria vial</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="marcaModelo">Marca / modelo</label>
+                <input
+                  id="marcaModelo"
+                  type="text"
+                  placeholder="Ej: CAT 416D, Landini, MB Atego..."
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="horas">Horas aproximadas de trabajo</label>
+                <input id="horas" type="text" placeholder="Ej: 5.200 h" />
+              </div>
+              <div class="form-group">
+                <label for="servicioTipo">Tipo de servicio</label>
+                <select id="servicioTipo">
+                  <option value="">Seleccioná una opción</option>
+                  <option>Mantenimiento completo</option>
+                  <option>Revisión hidráulica</option>
+                  <option>Diagnóstico eléctrico / electrónico</option>
+                  <option>Instalación de coraza</option>
+                  <option>Otro tipo de trabajo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="descripcion">
+                Describí brevemente la falla o lo que querés hacer
+              </label>
+              <textarea
+                id="descripcion"
+                placeholder="Ej: fuga de aceite inferior, juego en la cuchara, quiero placa protectora completa, etc."
+              ></textarea>
+              <div class="form-helper">
+                Tip: si después enviás fotos por WhatsApp, el diagnóstico es todavía más
+                rápido y preciso.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Enviar datos por WhatsApp →
+            </button>
+            <div class="form-helper">
+              Al hacer clic se abrirá WhatsApp con un mensaje armado. Revisás, podés
+              editar y luego enviás.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRABAJOS REALIZADOS -->
+    <section id="trabajos">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Trabajos realizados</div>
+          <h2 class="section-title">Algunos ejemplos de lo que hacemos en DANIMEC.</h2>
+          <p class="section-subtitle">
+            La idea es mostrar trabajos reales para que puedas ver el tipo de problemas
+            que atendemos y cómo queda la máquina después de la intervención.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-image">
+              <img src="img/hidraulico-1.jpg.jpg" alt="Trabajo en cilindro hidráulico" />
+            </div>
+            <div class="project-body">
+              <div class="project-title">Cilindro hidráulico · Sellos y ajuste</div>
+              <p>
+                Desarme, recambio de sellos, verificación de superficies y armado con
+                prueba de fugas para asegurar trabajo limpio y sin pérdidas.
+              </p>
+              <div class="project-meta">
+                <span>Servicio hidráulico</span>
+                <span>Estado: Completado</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image">
+              <img src="img/hidraulico-2.jpg.jpg" alt="Reparación de bomba y partes" />
+            </div>
+            <div class="project-body">
+              <div class="project-title">Bomba y componentes internos</div>
+              <p>
+                Inspección de platos, pistones y resortes. Limpieza, medición y armado
+                para recuperar presión y caudal adecuados.
+              </p>
+              <div class="project-meta">
+                <span>Revisión de bomba</span>
+                <span>Estado: Completado</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image">
+              <img src="img/coraza-1.jpg.jpg" alt="Coraza inferior instalada" />
+            </div>
+            <div class="project-body">
+              <div class="project-title">Retroexcavadora · Coraza inferior</div>
+              <p>
+                Fabricación e instalación de placa protectora completa para proteger
+                cárter, caja y circuitos hidráulicos en terreno irregular.
+              </p>
+              <div class="project-meta">
+                <span>Protección inferior</span>
+                <span>Estado: Completado</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image">
+              <img src="img/agenda-mantenimiento.png.png" alt="Campaña Protege tu tractor" />
+            </div>
+            <div class="project-body">
+              <div class="project-title">Campaña · ¡Protege tu tractor!</div>
+              <p>
+                Concientización sobre daños típicos en la parte inferior y cómo una
+                coraza bien diseñada evita roturas costosas.
+              </p>
+              <div class="project-meta">
+                <span>Corazas DANIMEC</span>
+                <span>Estado: En curso</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Contacto</div>
+          <h2 class="section-title">Hablemos de tu máquina y de tus proyectos.</h2>
+          <p class="section-subtitle">
+            Podés escribirnos por WhatsApp, seguir nuestro trabajo en Instagram o
+            enviarnos los datos de tu máquina para coordinar mantenimiento o reparación.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-block">
+            <div class="contact-line">
+              <div class="contact-label">Taller:</div>
+              <div class="contact-value">DANIMEC · Mecánica pesada</div>
+            </div>
+            <div class="contact-line">
+              <div class="contact-label">Ubicación:</div>
+              <div class="contact-value">Paraguay (zona a coordinar en la consulta)</div>
+            </div>
+            <div class="contact-line">
+              <div class="contact-label">Horario:</div>
+              <div class="contact-value">
+                Atendemos por agenda previa para dedicar tiempo a cada máquina.
+              </div>
+            </div>
+            <p style="margin-top: 0.5rem;">
+              Cuando nos contactes, comentanos brevemente qué equipo tenés, qué trabajo
+              hace normalmente y qué falla presenta. Con eso ya arrancamos con otra
+              precisión.
+            </p>
+          </div>
+
+          <div class="contact-block">
+            <div class="contact-line">
+              <div class="contact-label">WhatsApp:</div>
+              <div class="contact-value">+595 981 540 655</div>
+            </div>
+            <div class="contact-line">
+              <div class="contact-label">Instagram:</div>
+              <div class="contact-value">@danimec_py</div>
+            </div>
+
+            <div class="social-links">
+              <a
+                href="https://wa.me/595981540655?text=Hola%20vengo%20de%20la%20web%20de%20DANIMEC."
+                class="chip"
+                target="_blank"
+                rel="noopener"
+              >
+                <span>💬</span> Escribir por WhatsApp
+              </a>
+              <a
+                href="https://instagram.com/danimec_py"
+                class="chip"
+                target="_blank"
+                rel="noopener"
+              >
+                <span>📲</span> Ver Instagram
+              </a>
+            </div>
+
+            <p class="form-helper" style="margin-top: 0.7rem;">
+              Si ya completaste el formulario de mantenimiento, solo enviá el mensaje que
+              se genera en WhatsApp y coordinamos contigo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-row">
+      <div>
+        © <span id="year"></span> DANIMEC · Expertos en mecánica pesada.
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico en el footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Formulario -> WhatsApp
+    const form = document.getElementById("form-mantenimiento");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const empresa = document.getElementById("empresa").value.trim();
+      const equipo = document.getElementById("equipo").value;
+      const marcaModelo = document.getElementById("marcaModelo").value.trim();
+      const horas = document.getElementById("horas").value.trim();
+      const servicioTipo = document.getElementById("servicioTipo").value;
+      const descripcion = document.getElementById("descripcion").value.trim();
+
+      let mensaje = `Hola, soy ${nombre}. Vengo de la página web de DANIMEC.%0A%0A`;
+      if (empresa) {
+        mensaje += `Empresa / Municipio / Finca: ${empresa}%0A`;
+      }
+      mensaje += `Tipo de equipo: ${equipo}%0A`;
+      mensaje += `Marca / modelo: ${marcaModelo}%0A`;
+      if (horas) {
+        mensaje += `Horas aproximadas de trabajo: ${horas}%0A`;
+      }
+      if (servicioTipo) {
+        mensaje += `Tipo de servicio que necesito: ${servicioTipo}%0A`;
+      }
+      if (descripcion) {
+        mensaje += `%0ADescripción / comentario:%0A${descripcion}%0A`;
+      }
+
+      mensaje += `%0AQuisiera coordinar mantenimiento / revisión.`;
+
+      const url =
+        "https://wa.me/595981540655?text=" + encodeURIComponent(mensaje);
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
